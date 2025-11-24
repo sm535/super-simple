@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SM's Limited — Portable Electric Hot Pot</title>
+  <meta name="description" content="SM's Limited — Portable Electric Hot Pot. Compact, multi-voltage, stainless steel, ideal for travel and home use." />
+  <style>
+    :root{--accent:#0ea5a4;--muted:#6b7280;--bg:#f7f7fb}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#0f172a}
+    .container{max-width:1100px;margin:32px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    header h1{font-size:20px;margin:0}
+    main{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:18px}
+    .card{background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(12,16,22,.06)}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:1fr 120px;gap:12px}
+    .main-image{width:100%;height:420px;border-radius:10px;object-fit:cover;background:#eee}
+    .thumbs{display:flex;flex-direction:column;gap:10px}
+    .thumbs img{width:100%;height:100px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+    .thumbs img.selected{border-color:var(--accent)}
+
+    /* product info */
+    .title{font-size:22px;margin:0 0 8px}
+    .price{font-size:20px;color:var(--accent);font-weight:700}
+    .meta{color:var(--muted);font-size:14px;margin-top:8px}
+    .variants{display:flex;gap:8px;margin:12px 0}
+    .btn{background:var(--accent);color:white;padding:12px 16px;border-radius:10px;border:none;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid #e6eef0;color:initial}
+
+    .cart{position:sticky;top:24px}
+    .cart h3{margin:0 0 12px}
+    .cart-items{margin-bottom:12px}
+    .cart-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee}
+    .checkout-form{display:flex;flex-direction:column;gap:8px}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid #e6e9ef}
+
+    footer{margin-top:36px;text-align:center;color:var(--muted);font-size:14px}
+
+    @media(max-width:980px){main{grid-template-columns:1fr;}.main-image{height:300px}.cart{position:static}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SM's Limited</h1>
+      <nav aria-label="main">
+        <a href="#product">Product</a> · <a href="#reviews">Reviews</a> · <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card" id="product">
+        <div class="gallery">
+          <img id="mainImage" class="main-image" src="https://placehold.co/800x800?text=SM%27s+Limited+Product" alt="Product image">
+          <div class="thumbs" id="thumbs">
+            <img src="https://placehold.co/400x400?text=Angle+1" data-src="https://placehold.co/800x800?text=Angle+1" class="selected" alt="thumb1">
+            <img src="https://placehold.co/400x400?text=Angle+2" data-src="https://placehold.co/800x800?text=Angle+2" alt="thumb2">
+            <img src="https://placehold.co/400x400?text=Angle+3" data-src="https://placehold.co/800x800?text=Angle+3" alt="thumb3">
+            <img src="https://placehold.co/400x400?text=Box+Contents" data-src="https://placehold.co/800x800?text=Box+Contents" alt="thumb4">
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <h2 class="title">Portable Electric Hot Pot — 1.5L | Travel & Home</h2>
+          <div class="price" id="price">£21.13</div>
+          <div class="meta">Ships worldwide · 30-day returns · 12-month limited warranty</div>
+
+          <p style="margin-top:12px">Compact stainless steel electric hot pot with temperature control — perfect for soups, noodles, boiling water, and travel dorm use. Fast heating, safety cut-off, detachable power cord.</p>
+
+          <div class="variants">
+            <label>Color:</label>
+            <select id="variantSelect">
+              <option value="silver">Silver</option>
+              <option value="black">Black (+£1)</option>
+            </select>
+            <label>Quantity:</label>
+            <input type="number" id="qty" value="1" min="1" style="width:80px">
+          </div>
+
+          <div style="display:flex;gap:10px">
+            <button class="btn" id="addToCart">Add to cart</button>
+            <button class="btn ghost" id="buyNow">Buy now</button>
+          </div>
+
+          <section style="margin-top:18px">
+            <h3>Key features</h3>
+            <ul>
+              <li>Capacity: 1.5 L</li>
+              <li>Material: 304 Stainless Steel</li>
+              <li>Voltage: 110–240V (auto)</li>
+              <li>Safety: Auto shut-off & overheat protection</li>
+            </ul>
+          </section>
+        </div>
+
+      </section>
+
+      <aside class="card cart">
+        <h3>Your cart</h3>
+        <div class="cart-items" id="cartItems">No items yet</div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><strong>Total:</strong><div id="cartTotal">£0.00</div></div>
+
+        <hr style="margin:12px 0">
+        <div>
+          <h4>Checkout (demo)</h4>
+          <form id="checkoutForm" class="checkout-form">
+            <input required id="name" placeholder="Full name" />
+            <input required id="email" placeholder="Email" type="email" />
+            <input required id="address" placeholder="Shipping address" />
+            <select id="shipping" required>
+              <option value="standard">Standard shipping — £4.50</option>
+              <option value="express">Express — £9.90</option>
+            </select>
+            <button type="submit" class="btn">Place order (demo)</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <section class="container" style="max-width:1100px;margin-top:18px">
+      <div class="card">
+        <h3 id="reviews">Reviews</h3>
+        <div><strong>Jane D.</strong> — "Great little pot for travel — quick to heat, easy to clean."</div>
+        <div><strong>Mark S.</strong> — "Perfect for office noodles!"</div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3 id="faq">FAQ</h3>
+        <p><strong>Warranty?</strong> 12 months limited warranty.</p>
+        <p><strong>Customs & VAT?</strong> Buyer responsible for local customs where applicable.</p>
+      </div>
+    </section>
+
+    <footer>
+      © SM's Limited — Demo store. This site is a working clone-style demo for a single product page; replace images, descriptions and pricing with your own content before selling.
+    </footer>
+  </div>
+
+  <script>
+    // --- gallery ---
+    const mainImage = document.getElementById('mainImage')
+    const thumbs = document.querySelectorAll('#thumbs img')
+    thumbs.forEach(t => t.addEventListener('click', () => {
+      thumbs.forEach(x=>x.classList.remove('selected'))
+      t.classList.add('selected')
+      mainImage.src = t.dataset.src || t.src
+    }))
+
+    // --- cart ---
+    let cart = JSON.parse(localStorage.getItem('sms_cart') || '[]')
+    const priceBase = 21.13
+    function format(n){return '£' + n.toFixed(2)}
+
+    function renderCart(){
+      const el = document.getElementById('cartItems')
+      if(cart.length===0){el.innerText='No items yet'; document.getElementById('cartTotal').innerText = format(0); return}
+      el.innerHTML = ''
+      let total=0
+      cart.forEach((item, idx)=>{
+        const row=document.createElement('div'); row.className='cart-row'
+        row.innerHTML = `<div>${item.title} × ${item.qty}</div><div>${format(item.price*item.qty)} <button data-idx="${idx}" style="margin-left:8px">Remove</button></div>`
+        el.appendChild(row)
+      })
+      cart.forEach(i=> total += i.price * i.qty)
+      document.getElementById('cartTotal').innerText = format(total)
+      el.querySelectorAll('button').forEach(b=>b.addEventListener('click', e=>{cart.splice(+e.target.dataset.idx,1); saveCart(); renderCart()}))
+    }
+
+    function saveCart(){localStorage.setItem('sms_cart', JSON.stringify(cart))}
+
+    document.getElementById('addToCart').addEventListener('click', ()=>{
+      const color = document.getElementById('variantSelect').value
+      const qty = Math.max(1, parseInt(document.getElementById('qty').value || 1))
+      let extra = color === 'black' ? 1.00 : 0
+      const price = priceBase + extra
+      cart.push({title:`Portable Hot Pot (${color})`, qty, price})
+      saveCart(); renderCart()
+      alert('Added to cart')
+    })
+
+    document.getElementById('buyNow').addEventListener('click', ()=>{
+      document.getElementById('qty').value = 1
+      document.getElementById('variantSelect').value = 'silver'
+      // quick checkout: add single item & scroll to checkout
+      cart = [{title:'Portable Hot Pot (silver)', qty:1, price:priceBase}]
+      saveCart(); renderCart()
+      window.scrollTo({top:document.querySelector('.cart').offsetTop - 20, behavior:'smooth'})
+    })
+
+    document.getElementById('checkoutForm').addEventListener('submit', (e)=>{
+      e.preventDefault()
+      const name = document.getElementById('name').value
+      const email = document.getElementById('email').value
+      const address = document.getElementById('address').value
+      const shipping = document.getElementById('shipping').value
+      if(cart.length===0){alert('Cart is empty'); return}
+      let subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0)
+      const shippingCost = shipping === 'standard' ? 4.5 : 9.9
+      const total = subtotal + shippingCost
+      // build simple order summary
+      const order = {
+        id: 'SM' + Math.floor(Math.random()*900000 + 100000),
+        name, email, address, items: cart, subtotal, shippingCost, total, date: new Date().toISOString()
+      }
+      // save as last order in localStorage and clear cart (demo)
+      localStorage.setItem('sms_last_order', JSON.stringify(order))
+      cart = []
+      saveCart(); renderCart()
+      // show receipt
+      const receipt = `Order placed!\nOrder ID: ${order.id}\nTotal: ${format(order.total)}\nWe sent a confirmation to ${order.email}. (Demo)`
+      alert(receipt)
+    })
+
+    // init
+    renderCart()
+
+    // Accessibility: keyboard for thumbs
+    thumbs.forEach(t=>t.tabIndex=0)
+  </script>
+</body>
+</html>
